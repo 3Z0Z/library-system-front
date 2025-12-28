@@ -1,0 +1,61 @@
+<div class="flex flex-row gap-5 w-full h-full">
+  <aside class="flex flex-col justify-between border-r-white/40 border-r-2 p-4 h-full w-[20%]">
+    <div class="flex flex-col gap-6">
+      <app-search-component 
+        class="w-full"
+        (searchTerm)="bookTitle.set($event)"
+      />
+      <div class="flex flex-col gap-2">
+        <h3 class="text-white text-lg font-bold">Categorias</h3>
+        <div class="grid grid-cols-2 gap-2">
+          @for (cat of categories; track cat) {
+            <label class="flex items-center gap-2 text-white hover:cursor-pointer">
+              <input 
+                type="checkbox"
+                [value]="cat"
+                (change)="onCategoryToggle($event)"
+              />
+              <p class="font-semibold">
+                {{ cat }}
+              </p>
+            </label>
+          }
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="p-4 w-full h-full">
+    @if (isLoading()) {
+      <div class="grid place-items-center h-full">
+        <img 
+          src="assets/svgs/loader.svg" 
+          alt="loader"
+          class="w-30 h-30"
+        />
+      </div>
+    }@else if (books() !== null && books()?.empty) {
+      <div class="grid place-items-center h-full">
+        <p class="text-xl font-bold">No se han encontrado libros</p>
+      </div>
+    }@else {
+      <div class="grid grid-rows-[1fr_auto] gap-5 h-full">
+        <div class="grid grid-cols-3 grid-rows-4 w-full gap-3">
+          @for (book of books()!.content; track $index) {
+            <a [routerLink]="[book.id]">
+              <app-book-component [book]="book"/>
+            </a>
+          }
+        </div>
+        @if (books()!.totalPages > 1) {
+          <app-pagination-component 
+            [pageNumber]="books()!.pageable!.pageNumber"
+            [totalPages]="books()!.totalPages"
+            [first]="books()!.first"
+            [last]="books()!.last"
+            (changePage)="page.set($event)"
+          />
+        }
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,23 @@
+<div class="flex justify-center items-center gap-10">
+  <button 
+    [disabled]="first()"
+    (click)="changePageEvent(-1)"
+    class="font-extrabold p-1 px-5 rounded-full bg-white/30 disabled:bg-white/10 
+           disabled:hover:cursor-auto hover:cursor-pointer"
+  >
+    <
+  </button>
+
+  <p class="font-semibold text-lg">
+    {{ pageNumber()! + 1 }} / {{ totalPages() }}
+  </p>
+
+  <button
+    [disabled]="last()"
+    (click)="changePageEvent(+1)"
+    class="font-extrabold p-1 px-5 rounded-full bg-white/30 disabled:bg-white/10 
+           disabled:hover:cursor-auto hover:cursor-pointer"
+  >
+    >
+  </button>
+</div>

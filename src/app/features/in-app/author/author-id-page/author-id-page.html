@@ -1,0 +1,95 @@
+<div class="flex h-full w-full">
+  <aside class="flex flex-col justify-between gap-5 border-r-2 border-r-white/40 w-[30%] h-full p-4">
+    <div class="flex flex-col gap-5 mt-5">
+      <img 
+        class="w-[50%] mx-auto"
+        src="assets/svgs/author-img.svg"
+        alt="author-img"
+      >
+      <h2 class="text-3xl font-bold text-center">
+        {{ authorData()?.author_name }}
+      </h2>
+      <p class="text-lg font-semibold text-center">
+        {{ authorData()?.biography }}
+      </p>
+    </div>
+    @if (userStore.isAdmin()) {
+      <div class="flex flex-col gap-3">
+        <button
+          class="py-3 text-lg font-semibold bg-green-500/30 hover:bg-green-500/50 hover:cursor-pointer rounded-lg transition"
+          (click)="openCreateBook.set(true)"
+        >
+          Asociar un nuevo libro
+        </button>
+        <button
+          class="py-3 text-lg font-semibold bg-amber-500/30 hover:bg-amber-500/50 hover:cursor-pointer rounded-lg transition"
+          (click)="openEditAuthor.set(true)"
+        >
+          Editar autor
+        </button>
+        <button
+          class="py-3 text-lg font-semibold bg-red-500/30 hover:bg-red-500/50 hover:cursor-pointer rounded-lg transition"
+          (click)="deleteAuthor()"
+        >
+          Eliminar autor
+        </button>
+      </div>
+    }
+  </aside>
+  <div class="p-4 w-full h-full">
+    @if (isLoading()) {
+      <div class="grid place-items-center h-full">
+        <img 
+          src="assets/svgs/loader.svg" 
+          alt="loader"
+          class="w-30 h-30"
+        />
+      </div>
+    }@else if (authorBooks() !== null && authorBooks()!.empty) {
+      <div class="grid place-items-center h-full">
+        <p class="text-xl font-bold">No se han encontrado libros relacionados a este autor</p>
+      </div>
+    }@else {
+      <div class="grid grid-rows-[1fr_auto] gap-5">
+        <div class="grid grid-cols-3 grid-rows-4 w-full gap-3">
+          @for (book of authorBooks()?.content; track $index) {
+            <a [routerLink]="['/home/books/', book.id]">
+              <app-book-component
+                [book]="book"
+              />
+            </a>
+          }
+        </div>
+        @if (authorBooks()!.totalPages > 1) {
+          <app-pagination-component
+            [pageNumber]="authorBooks()!.pageable!.pageNumber"
+            [totalPages]="authorBooks()!.totalPages"
+            [first]="authorBooks()!.first"
+            [last]="authorBooks()!.last"
+            (changePage)="page.set($event)"
+          />
+        }
+      </div>
+    }
+  </div>
+</div>
+<app-aside-form-component
+  [show]="openCreateBook()"
+  (closeEvent)="openCreateBook.set($event)"
+>
+  <app-book-form-component
+    buttonText="Crear libro"
+    [authorId]="authorData()?.id"
+    (outputBook)="createBook($event)"
+  />
+</app-aside-form-component>
+<app-aside-form-component
+  [show]="openEditAuthor()"
+  (closeEvent)="openEditAuthor.set($event)"
+>
+  <app-author-form-component
+    buttonText="Editar autor"
+    [author]="authorData()!"
+    (authorOutput)="updateAuthor($event)"
+  />
+</app-aside-form-component>

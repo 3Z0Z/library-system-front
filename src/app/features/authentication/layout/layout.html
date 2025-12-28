@@ -1,0 +1,18 @@
+<div class="grid grid-rows-[auto_1fr_auto] min-h-screen bg-linear-to-br from-slate-900 via-slate-800 to-slate-900 text-white">
+  <h1 class="text-4xl font-bold text-center mt-15 tracking-wide">
+    Biblioteca Central Publica
+  </h1>
+  <div class="flex flex-col gap-5 justify-center items-center p-10">
+    <main class="w-[90%] max-w-xl p-10 rounded-2xl bg-white/10 backdrop-blur-xl border border-white/20 shadow-2xl">
+      <router-outlet />
+    </main>
+    <a
+      [routerLink]="router.url.includes('login') ? '/auth/register' : '/auth/login'"
+      class="font-semibold text-lg text-white/80 hover:text-white hover:underline transition"
+    >
+      {{ router.url.includes('login') ? 'Crear una cuenta' : 'Tengo una cuenta' }}
+    </a>
+  </div>
+  <app-footer-component />
+</div>
+

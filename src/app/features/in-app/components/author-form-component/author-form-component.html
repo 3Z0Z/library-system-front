@@ -1,0 +1,40 @@
+<form [formGroup]="authorForm" autocomplete="off" class="flex flex-col gap-3">
+  <app-text-input
+    [formControl]="authorForm.controls.authorName"
+    label="Nombre de autor"
+    [required]="true"
+    elementId="authorName"
+    placeholder="Nombre del autor"
+    type="text"
+    [errorMessages]="{
+      required: 'El nombre del autor es obligatorio.',
+      minlength: 'El nombre del autor debe tener al menos 2 caracteres.',
+      maxlength: 'El nombre del autor no puede superar los 80 caracteres.',
+      pattern: 'El nombre del autor contiene caracteres inválidos.'
+    }"
+  />
+  <app-text-area-input
+    [formControl]="authorForm.controls.authorBibliography"
+    label="Bibliografia"
+    [required]="true"
+    elementId="bibliography"
+    placeholder="Bibliografia del autor"
+    type="text"
+    [errorMessages]="{
+      required: 'La bibliografia es obligatoria.',
+      minlength: 'La bibliografia debe tener al menos 20 caracteres.',
+      maxlength: 'La bibliografia no puede superar los 250 caracteres.'
+    }"
+  />
+  <button
+    type="submit"
+    [disabled]="authorForm.invalid"
+    (click)="onSubmit()"
+    class="w-full py-3 rounded-xl font-semibold text-lg mt-5
+           bg-white/20 border border-white/30 backdrop-blur-xl shadow-md
+           text-white hover:bg-white/30 disabled:opacity-40
+           transition-all duration-300 hover:cursor-pointer"
+  >
+    {{ buttonText() }}
+  </button>
+</form>

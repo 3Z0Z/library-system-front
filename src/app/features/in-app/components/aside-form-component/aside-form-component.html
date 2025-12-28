@@ -1,0 +1,18 @@
+@if (show()) {
+  <div 
+    class="absolute top-0 right-0 h-full w-[40%]
+          bg-slate-900 border-l-2 border-slate-700 p-4
+          transition-transform duration-500 ease-in-out
+          transform"
+    [class.translate-x-0]="show()"
+    [class.translate-x-full]="!show()"
+  >
+    <button
+      (click)="closeEvent.emit(false)"
+      class="font-extrabold w-10 p-2 mb-3 bg-red-500/30 hover:bg-red-500/50 hover:cursor-pointer rounded-xl"
+    >
+      X
+    </button>
+    <ng-content/>
+  </div>
+}

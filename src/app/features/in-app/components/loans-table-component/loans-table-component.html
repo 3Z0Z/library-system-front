@@ -1,0 +1,69 @@
+<div class="h-full w-full">
+  <table class="w-full rounded-lg overflow-hidden">
+    <thead class="bg-white/10">
+      <tr class="border-b border-white/20 text-center text-lg">
+        <th class="py-3 px-4 font-semibold">#</th>
+        <th class="py-3 px-4 font-semibold">Nombre de usuario</th>
+        <th class="py-3 px-4 font-semibold">Libro</th>
+        <th class="py-3 px-4 font-semibold">Estatus</th>
+        <th class="py-3 px-4 font-semibold">Fecha prestamo</th>
+        <th class="py-3 px-4 font-semibold">Fecha prevista devolucion</th>
+        <th class="py-3 px-4 font-semibold">Fecha devolucion</th>
+        @if (userStore.isAdmin()) {
+          <th>Acciones</th>
+        }
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-white/10">
+      @for (loan of loans(); track $index) {
+        <tr class="odd:bg-white/5 even:bg-white/10 text-center text-base">
+          <td class="py-3 px-4">{{ loan.id }}</td>
+          <td class="py-3 px-4">
+            <a 
+              class="hover:underline hover:cursor-pointer"
+              [routerLink]="['/home/users/', loan.user_id]"
+            >
+              {{ loan.username }}
+            </a>
+          </td>
+          <td class="py-3 px-4">
+            <a 
+              class="hover:underline hover:cursor-pointer"
+              [routerLink]="['/home/books/', loan.book_id]"
+            >
+              {{ loan.book_title }}
+            </a>
+          </td>
+          <td class="py-3 px-4">
+            <p 
+              class="px-3 py-1 rounded-full font-semibold"
+              [ngClass]="{
+                'bg-green-500/30': loan.status === 'ACTIVE',
+                'bg-blue-500/30': loan.status === 'RETURNED',
+                'bg-amber-500/30': loan.status === 'OVERDUE',
+                'bg-red-500/30': loan.status === 'OVERDUE_RETURNED'
+              }"
+            >
+              {{ translateStatus(loan.status) }}
+            </p>
+          </td>
+          <td class="py-3 px-4">{{ loan.loan_date | date: 'dd/MM/yyyy' }}</td>
+          <td class="py-3 px-4">{{ loan.due_date | date: 'dd/MM/yyyy' }}</td>
+          <td class="py-3 px-4">{{ loan.return_date ? (loan.return_date | date: 'dd/MM/yyyy') : ' - ' }}</td>
+          @if (userStore.isAdmin()) {
+            <td class="px-2">
+              <button 
+                class="py-2 px-4 bg-amber-500/30 rounded-lg hover:bg-amber-500/50 hover:cursor-pointer transition duration-500 
+                     disabled:bg-amber-500/20 disabled:hover:cursor-not-allowed font-semibold"
+                [disabled]="loan.status != 'ACTIVE'"
+                (click)="markLoanAsReturned(loan.id)"
+              >
+                {{ loan.status == 'ACTIVE' ? 'Completar' : 'Completado' }}
+              </button>
+            </td>
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

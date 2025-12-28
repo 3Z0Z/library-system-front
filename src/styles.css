@@ -1,1 +1,111 @@
 /* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+
+/* ------------------------------ */
+/* POPUP */
+/* ------------------------------ */
+.swal-popup {
+  width: 100%;
+  max-width: 28rem; /* max-w-md */
+  background-color: rgba(255, 255, 255, 0.20); /* bg-white/20 */
+  padding: 1.5rem; /* p-6 */
+
+  border-width: 1px; /* border */
+  border-style: solid;
+  border-color: rgba(226, 232, 240, 0.40); /* border-slate-200/40 */
+
+  border-radius: 1rem; /* rounded-2xl */
+  backdrop-filter: blur(24px); /* backdrop-blur-xl */
+  -webkit-backdrop-filter: blur(24px);
+
+  /* shadow-xl */
+  box-shadow: 
+    0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* ------------------------------ */
+/* TITLE */
+/* ------------------------------ */
+.swal-title {
+  font-size: 1.25rem; /* text-xl */
+  line-height: 1.75rem;
+  font-weight: 600; /* font-semibold */
+  color: oklab(96.694% 0.0155 0.00476 / 0.90); /* text-slate-800 */
+}
+
+/* ------------------------------ */
+/* HTML CONTENT */
+/* ------------------------------ */
+.swal-html {
+  color: rgb(71, 85, 105); /* text-slate-600 */
+}
+
+/* ------------------------------ */
+/* ACTIONS */
+/* ------------------------------ */
+.swal-actions {
+  margin-top: 1.5rem; /* mt-6 */
+  width: 100%; /* w-full */
+  display: flex;
+  flex-direction: column; /* flex-col */
+  gap: 1rem; /* gap-4 */
+  justify-content: center;
+}
+
+/* sm:flex-row */
+@media (min-width: 640px) {
+  .swal-actions {
+    flex-direction: row;
+  }
+}
+
+/* ------------------------------ */
+/* CONFIRM BUTTON */
+/* ------------------------------ */
+.swal-btn-confirm {
+  background-color: oklab(100% 0 -0.00011 / 0.500);
+  color: rgb(51, 65, 85); /* slate-700 */
+  font-weight: 500; /* font-medium */
+  font-size: 1rem; /* text-base */
+  padding: 0.5rem 1rem; /* py-2 px-4 */
+  border-radius: 0.5rem; /* rounded-lg */
+  transition: background-color 0.2s ease; /* transition-colors */
+  flex: 1; /* sm:flex-1 */
+}
+
+.swal-btn-confirm:hover {
+  background-color: oklab(100% 0 -0.00011 / 0.800);
+  cursor: pointer;
+}
+
+/* ------------------------------ */
+/* CANCEL BUTTON */
+/* ------------------------------ */
+.swal-btn-cancel {
+  background-color: oklch(63.78% 0.23729 25.422 / 0.300);
+  color: rgb(255, 255, 255);
+  font-weight: 500;
+  font-size: 1rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  transition: background-color 0.2s ease;
+  flex: 1;
+}
+
+.swal-btn-cancel:hover {
+  background-color: oklch(63.78% 0.23729 25.422 / 0.500);
+  cursor: pointer;
+}
+
+/* ------------------------------ */
+/* CLOSE BUTTON */
+/* ------------------------------ */
+.swal-btn-close {
+  color: oklch(63.78% 0.23729 25.422 / 0.300);
+  transition: color 0.2s ease;
+}
+
+.swal-btn-close:hover {
+  color: oklch(63.78% 0.23729 25.422 / 0.500);
+}

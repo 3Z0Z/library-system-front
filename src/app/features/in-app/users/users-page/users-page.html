@@ -1,0 +1,44 @@
+<div class="flex flex-col gap-5 w-full h-full">
+  <nav class="w-full grid grid-cols-3">
+    <app-search-component
+      class="col-start-2"
+      (searchTerm)="username.set($event)"
+    />
+  </nav>
+  <div class="p-4 w-full h-full">
+    @if (isLoading()) {
+      <div class="grid place-items-center h-full">
+        <img 
+          src="assets/svgs/loader.svg" 
+          alt="loader"
+          class="w-30 h-30"
+        />
+      </div>
+    }@else if (users() !== null && users().empty) {
+      <div class="grid place-items-center h-full">
+        <p class="text-xl font-bold">No se han encontrado libros</p>
+      </div>
+    }@else {
+      <div class="grid grid-rows-[1fr_auto] gap-5">
+        <div class="grid grid-cols-3 w-[90%] gap-3 mx-auto">
+          @for (user of users()!.content; track $index) {
+            <a [routerLink]="[user.id]">
+              <app-user-card-component
+                [user]="user"
+              />
+            </a>
+          }
+        </div>
+        @if (users()!.totalPages > 1) {
+          <app-pagination-component 
+            [pageNumber]="users()!.pageable!.pageNumber"
+            [totalPages]="users()!.totalPages"
+            [first]="users()!.first"
+            [last]="users()!.last"
+            (changePage)="page.set($event)"
+          />
+        }
+      </div>
+    }
+  </div>
+</div>

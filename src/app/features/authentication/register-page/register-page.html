@@ -1,0 +1,74 @@
+<form [formGroup]="registerForm" autocomplete="off" class="flex flex-col gap-4">
+  <h2 class="text-center text-3xl font-bold text-white mb-4">
+    Crea tu cuenta
+  </h2>
+  <app-text-input
+    [formControl]="registerForm.controls.username"
+    label="Nombre de usuario"
+    [required]="true"
+    elementId="username"
+    placeholder="Nombre de usuario"
+    type="text"
+    [errorMessages]="{
+      required: 'Es obligatorio',
+      pattern: 'Debe contener solo letras y entre 2 a 20 caracteres'
+    }"
+  />
+  <app-text-input
+    [formControl]="registerForm.controls.email"
+    label="Correo electronico"
+    [required]="true"
+    elementId="email"
+    placeholder="Correo electronico"
+    type="email"
+    [errorMessages]="{
+      required: 'Es obligatorio',
+      pattern: 'Formato del correo no valido'
+    }"
+  />
+  <app-text-input
+    [formControl]="registerForm.controls.phoneNumber"
+    label="Numero de celular"
+    [required]="true"
+    elementId="phoneNumber"
+    placeholder="Numero de celular"
+    type="number"
+    [errorMessages]="{
+      required: 'Es obligatorio',
+      invalidPhoneNumber: 'Debe contener 10 numeros'
+    }"
+  />
+  <app-password-input
+    [formControl]="registerForm.controls.password"
+    label="Contraseña"
+    [required]="true"
+    elementId="password"
+    placeholder="Contraseña"
+    [errorMessages]="{
+      required: 'Es obligatorio',
+      pattern: 'Debe contener al menos 10 caracteres, una mayuscula, una minuscula, un numero y un caracter especial(-_*?!@/().#=)'
+    }"
+  />
+  <app-password-input
+    [formControl]="registerForm.controls.confirmPassword"
+    label="Confirma tu contraseña"
+    [required]="true"
+    elementId="confirmPassword"
+    placeholder="Confirma tu contraseña"
+    [errorMessages]="{
+      required: 'Es obligatorio',
+      passwordNotMatch: 'Las contraseñas no coinciden'
+    }"
+  />
+  <button
+    type="submit"
+    [disabled]="registerForm.invalid"
+    (click)="onSubmit()"
+    class="w-full py-3 rounded-xl font-semibold text-lg
+           bg-white/20 border border-white/30 backdrop-blur-xl shadow-md
+           text-white hover:bg-white/30 disabled:opacity-40
+           transition-all duration-300 hover:cursor-pointer"
+  >
+    Crear mi cuenta
+  </button>
+</form>

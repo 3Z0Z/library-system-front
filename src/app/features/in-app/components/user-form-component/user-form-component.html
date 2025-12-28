@@ -1,0 +1,49 @@
+<form [formGroup]="userForm" autocomplete="off" class="flex flex-col gap-3">
+  <app-text-input
+    [formControl]="userForm.controls.username"
+    label="Nombre de usuario"
+    [required]="true"
+    elementId="username"
+    placeholder="Nombre de usuario"
+    type="text"
+    [errorMessages]="{
+      required: 'Es obligatorio',
+      pattern: 'Debe contener solo letras y entre 2 a 20 caracteres'
+    }"
+  />
+  <app-text-input
+    [formControl]="userForm.controls.email"
+    label="Correo electrónico"
+    [required]="true"
+    elementId="email"
+    placeholder="Correo electrónico"
+    type="email"
+    [errorMessages]="{
+      required: 'Es obligatorio',
+      pattern: 'Formato del correo no valido'
+    }"
+  />
+  <app-text-input
+    [formControl]="userForm.controls.phoneNumber"
+    label="Número de celular"
+    [required]="true"
+    elementId="phoneNumber"
+    placeholder="Número de celular"
+    type="text"
+    [errorMessages]="{
+      required: 'Es obligatorio',
+      invalidPhoneNumber: 'Debe contener 10 numeros'
+    }"
+  />
+  <button
+    type="submit"
+    [disabled]="userForm.invalid"
+    (click)="onSubmit()"
+    class="w-full py-3 rounded-xl font-semibold text-lg mt-5
+           bg-white/20 border border-white/30 backdrop-blur-xl shadow-md
+           text-white hover:bg-white/30 disabled:opacity-40
+           transition-all duration-300 hover:cursor-pointer"
+  >
+    Actualizar información
+  </button>
+</form>

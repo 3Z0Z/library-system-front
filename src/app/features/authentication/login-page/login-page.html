@@ -1,0 +1,37 @@
+<form [formGroup]="loginForm" autocomplete="off" class="flex flex-col gap-6">
+  <h2 class="text-center text-3xl font-bold text-white mb-4">
+    Inicia Sesion
+  </h2>
+  <app-text-input
+    [formControl]="loginForm.controls.username"
+    label="Nombre de usuario"
+    [required]="true"
+    elementId="username"
+    placeholder="Nombre de usuario"
+    type="text"
+    [errorMessages]="{
+      required: 'Es obligatorio'
+    }"
+  />
+  <app-password-input
+    [formControl]="loginForm.controls.password"
+    label="Contraseña"
+    [required]="true"
+    elementId="password"
+    placeholder="Contraseña"
+    [errorMessages]="{
+      required: 'Es obligatorio'
+    }"
+  />
+  <button
+    type="submit"
+    [disabled]="loginForm.invalid"
+    (click)="onSubmit()"
+    class="w-full py-3 rounded-xl font-semibold text-lg
+           bg-white/20 border border-white/30 backdrop-blur-xl shadow-md
+           text-white hover:bg-white/30 disabled:opacity-40
+           transition-all duration-300 hover:cursor-pointer"
+  >
+    Iniciar sesion
+  </button>
+</form>

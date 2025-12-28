@@ -1,0 +1,49 @@
+<nav class="sticky top-0 z-50 w-full bg-white/5 backdrop-blur-xl border-b border-white/10 shadow-lg shadow-black/20 text-slate-200 flex justify-between items-center py-4 px-10">
+  <div class="flex flex-row items-center gap-6">
+    <a 
+      routerLink="/home/books"
+      routerLinkActive="text-white bg-white/10 backdrop-blur-md font-semibold rounded-xl shadow-inner"
+      class="text-lg px-4 py-2 rounded-lg hover:bg-white/5 hover:text-white transition-all duration-300"
+    >
+      Libros
+    </a>
+    <a 
+      routerLink="/home/authors"
+      routerLinkActive="text-white bg-white/10 backdrop-blur-md font-semibold rounded-xl shadow-inner"
+      class="text-lg px-4 py-2 rounded-lg hover:bg-white/5 hover:text-white transition-all duration-300"
+    >
+      Autores
+    </a>
+    @if (userStore.isAdmin()) {
+      <a 
+        routerLink="/home/users"
+        routerLinkActive="text-white bg-white/10 backdrop-blur-md font-semibold rounded-xl shadow-inner"
+        class="text-lg px-4 py-2 rounded-lg hover:bg-white/5 hover:text-white transition-all duration-300"
+      >
+        Usuarios
+      </a>
+      <a 
+        routerLink="/home/loans"
+        routerLinkActive="text-white bg-white/10 backdrop-blur-md font-semibold rounded-xl shadow-inner"
+        class="text-lg px-4 py-2 rounded-lg hover:bg-white/5 hover:text-white transition-all duration-300"
+      >
+        Prestamos
+      </a>
+    }
+  </div>
+  <div class="flex flex-row items-center gap-6">
+    <a 
+      routerLink="/home/profile"
+      routerLinkActive="text-white bg-white/10 backdrop-blur-md font-semibold rounded-xl shadow-inner"
+      class="text-lg px-4 py-2 rounded-lg hover:bg-white/5 hover:text-white transition-all duration-300"
+    >
+      Perfil
+    </a>
+    <button
+      class="text-lg px-4 py-2 rounded-lg bg-red-500/30 hover:bg-red-500/50 hover:text-white hover:cursor-pointer transition-all duration-300"
+      (click)="logOut()"
+    >
+      Cerrar Sesion
+    </button>
+  </div>
+</nav>

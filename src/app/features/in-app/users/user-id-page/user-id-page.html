@@ -1,0 +1,140 @@
+<div class="flex h-full w-full">
+  <aside class="flex flex-col justify-between gap-5 border-r-2 border-r-white/40 w-[30%] h-full p-4">
+    <div class="flex flex-col gap-2">
+      <img 
+        class="w-[40%] mx-auto"
+        src="assets/svgs/author-img.svg"
+        alt="author-img"
+      >
+      <div>
+        <span class="text-2xl font-bold underline">Nombre de usuario:</span>
+        <p class="text-xl font-semibold">{{ userData().username }}</p>
+      </div>
+      <div>
+        <span class="text-2xl font-bold underline">Correo electronico:</span>
+        <p class="text-xl font-semibold">{{ userData().email }}</p>
+      </div>
+      <div>
+        <span class="text-2xl font-bold underline">Numero de celular:</span>
+        <p class="text-xl font-semibold">{{ userData().phone_number }}</p>
+      </div>
+      <div>
+        <span class="text-2xl font-bold underline">Rol del perfil:</span>
+        <p class="text-xl font-semibold">{{ userData().role }}</p>
+      </div>
+      <div>
+        <span class="text-2xl font-bold underline">Fecha de creacion:</span>
+        <p class="text-xl font-semibold">{{ userData().created_at | date:'dd/MM/yyyy' }}</p>
+      </div>
+    </div>
+    <div class="flex flex-col gap-3">
+      <button
+        class="py-3 text-lg font-semibold bg-green-500/30 hover:bg-green-500/50 hover:cursor-pointer rounded-lg transition"
+        (click)="openCreateLoan.set(!openCreateLoan())"
+      >
+        Nuevo prestamo
+      </button>
+      <button
+        class="py-3 text-lg font-semibold bg-amber-500/30 hover:bg-amber-500/50 hover:cursor-pointer rounded-lg transition"
+        (click)="openEditUser.set(!openEditUser())"
+      >
+        Editar usuario
+      </button>
+      <button
+        class="py-3 text-lg font-semibold bg-red-500/30 hover:bg-red-500/50 hover:cursor-pointer rounded-lg transition"
+        (click)="changeAccountStatus()"
+      >
+        {{ userData().is_active ? 'Bloquear cuenta' : 'Activar cuenta' }}
+      </button>
+    </div>
+  </aside>
+  <div class="p-4 w-full h-full">
+    @if (isLoading()) {
+      <div class="grid place-items-center h-full">
+        <img 
+          src="assets/svgs/loader.svg" 
+          alt="loader"
+          class="w-30 h-30"
+        />
+      </div>
+    }@else if (loansData() != null && loansData().empty) {
+      <div class="grid place-items-center h-full">
+        <p class="text-xl font-bold">El usuario no tiene prestamos asociados</p>
+      </div>
+    }@else {
+      <app-loans-table-component 
+        [loans]="loansData().content"
+        (updateLoans)="loadUserLoans(page(), size())"
+      />
+    }
+  </div>
+</div>
+<app-aside-form-component 
+  [show]="openCreateLoan()"
+  (closeEvent)="openCreateLoan.set(false)"
+>
+  <div class="p-5 m-h-[90%]">
+    <h3 class="text-center text-xl font-semibold mb-5">
+      Busca el libro para hacer el prestamo
+    </h3>
+    <app-search-component
+      (searchTerm)="bookTitle.set($event)"
+    />
+    @if (books() != undefined && books()?.empty) {
+      <p class="mt-5 font-semibold text-xl text-center">No se ha encontrado nada.</p>
+    }@else if (books() != undefined) {
+      <table class="w-full rounded-lg overflow-hidden mt-5">
+        <thead class="bg-white/10">
+          <tr class="border-b border-white/20 text-center text-lg">
+            <th class="py-3 px-4 font-semibold">#</th>
+            <th class="py-3 px-4 font-semibold">Libro</th>
+            <th class="py-3 px-4 font-semibold">Estado</th>
+            <th class="py-3 px-4 font-semibold">Acciones</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-white/10">
+          @for (book of books()!.content; track $index) {
+            <tr class="odd:bg-white/5 even:bg-white/10 text-center text-base">
+              <td class="py-3 px-4">{{ book.id }}</td>
+              <td class="py-3 px-4">
+                <a 
+                  class="hover:underline hover:cursor-pointer"
+                  [routerLink]="['/home/books/', book.id]"
+                >
+                  {{ book.title }}
+                </a>
+              </td>
+              <td class="py-3 px-4">
+                <p 
+                  class="px-3 py-1 rounded-full font-semibold"
+                  [ngClass]="book.is_active ? 'bg-green-500/30' : 'bg-red-500/30'"
+                >
+                  {{ book.is_active ? 'Disponible' : 'No disponible' }}
+                </p>
+              </td>
+              <td class="px-2">
+                <button 
+                  class="py-2 px-4 bg-amber-500/30 rounded-lg hover:bg-amber-500/50 hover:cursor-pointer transition duration-500 
+                      disabled:bg-amber-500/20 disabled:hover:cursor-not-allowed font-semibold"
+                  [disabled]="!book.is_active"
+                  (click)="createLoan(book.id)"
+                >
+                  Prestar
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </div>
+</app-aside-form-component>
+<app-aside-form-component 
+  [show]="openEditUser()"
+  (closeEvent)="openEditUser.set(false)"
+>
+  <app-user-form-component 
+    [userData]="userData()"
+    (userDataOutput)="updateUser($event)"
+  />
+</app-aside-form-component>

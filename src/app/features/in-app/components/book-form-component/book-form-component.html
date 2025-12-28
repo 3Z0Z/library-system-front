@@ -1,0 +1,88 @@
+<form [formGroup]="bookForm" autocomplete="off" class="flex flex-col gap-3">
+  <app-text-input
+    [formControl]="bookForm.controls.title"
+    label="Titulo"
+    [required]="true"
+    elementId="title"
+    placeholder="Titulo"
+    type="text"
+    [errorMessages]="{
+      required: 'El título es obligatorio.',
+      minlength: 'El título debe tener al menos 2 caracteres.',
+      maxlength: 'El título no puede superar los 150 caracteres.',
+      pattern: 'El título contiene caracteres inválidos.'
+    }"
+  />
+  <app-text-area-input
+    [formControl]="bookForm.controls.description"
+    label="Descripción"
+    [required]="true"
+    elementId="description"
+    placeholder="Descripción"
+    type="text"
+    [errorMessages]="{
+      required: 'La descripción es obligatoria.',
+      minlength: 'La descripción debe tener al menos 10 caracteres.',
+      maxlength: 'La descripción no puede superar los 250 caracteres.'
+    }"
+  />
+  <app-text-input
+    [formControl]="bookForm.controls.editorial"
+    label="Editorial"
+    [required]="true"
+    elementId="editorial"
+    placeholder="Editorial"
+    type="text"
+    [errorMessages]="{
+      required: 'La editorial es obligatoria.',
+      minlength: 'Debe tener al menos 2 caracteres.',
+      maxlength: 'No puede superar los 45 caracteres.',
+      pattern: 'La editorial solo puede contener letras, espacios y &.'
+    }"
+  />
+  <div formArrayName="categories" class="grid grid-cols-4 gap-2">
+    @for (cat of categories; track $index; let i = $index) {
+      <label class="flex items-center gap-2 cursor-pointer">
+        <input type="checkbox" [formControlName]="i" class="w-5 h-5">
+        <span>{{ cat }}</span>
+      </label>
+    }
+  </div>
+  <app-text-input
+    [formControl]="bookForm.controls.quantity"
+    label="Cantidad de libros registrados"
+    [required]="true"
+    elementId="quantity"
+    placeholder="Cantidad de libros"
+    type="number"
+    [errorMessages]="{
+      required: 'La cantidad es obligatoria.',
+      min: 'La cantidad debe ser un número mayor o igual a 0.'
+    }"
+  />
+  <div class="flex items-center gap-4">
+    <label 
+      for="active"
+      class="font-semibold text-white/90"
+    >
+      Disponible <span class="text-red-500 font-bold">*</span>
+    </label>
+    <input 
+      class="w-5 h-5"
+      id="active"
+      formControlName="active"
+      type="checkbox"
+    >
+  </div>
+  <button
+    type="submit"
+    [disabled]="bookForm.invalid"
+    (click)="onSubmit()"
+    class="w-full py-3 rounded-xl font-semibold text-lg mt-5
+           bg-white/20 border border-white/30 backdrop-blur-xl shadow-md
+           text-white hover:bg-white/30 disabled:opacity-40
+           transition-all duration-300 hover:cursor-pointer"
+  >
+    {{ buttonText() }}
+  </button>
+</form>
